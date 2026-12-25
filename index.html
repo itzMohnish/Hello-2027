@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09051b">
+  <meta name="description" content="A New Universe. A New Beginning. Welcome to HELLO 2027.">
+  <title>HELLO 2027 — A New Universe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308051a'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23b99aff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient-three"></div>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HELLO 2027 home"><span class="brand-mark">✦</span> HELLO<span>2027</span></a>
+    <div class="top-actions">
+      <div class="sound-control">
+        <button class="sound-icon-button" id="soundButton" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+          <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.4 8.6a5 5 0 0 1 0 6.8M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button class="icon-button" id="fullscreenButton" type="button" aria-label="Toggle fullscreen">⛶ <span>Full screen</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen countdown-screen active" id="countdownScreen">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE NEXT CHAPTER BEGINS <span class="eyebrow-line"></span></div>
+      <p class="intro">The universe is getting ready for something new.</p>
+      <p class="tagline">A New Universe. <span>A New Beginning.</span></p>
+
+      <div class="countdown-wrap">
+        <div class="countdown" aria-label="Countdown to New Year">
+          <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+          <i>:</i>
+          <div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="timezone">COUNTING DOWN TO 01 JAN 2027 · 00:00 IST</p>
+      </div>
+      <h1 class="year" id="countdownYear" aria-label="2026">2026</h1>
+      <p class="hint"><span class="hint-dot"></span> Move your cursor and explore the galaxy</p>
+    </section>
+
+    <section class="screen final-screen" id="finalScreen" aria-live="assertive">
+      <p class="eyebrow">SOMETHING INCREDIBLE IS COMING</p>
+      <div class="final-number" id="finalNumber">3</div>
+      <p class="final-caption">GET READY FOR A NEW BEGINNING</p>
+      <p class="final-year">2026</p>
+    </section>
+
+    <section class="screen year-shift-screen" id="yearShiftScreen" aria-live="assertive">
+      <div class="shift-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="shift-flash" aria-hidden="true"></div>
+      <div class="shift-year-wrap" aria-label="2027">
+        <span class="shift-year shift-year-out" aria-hidden="true">2026</span>
+        <span class="shift-year shift-year-in" aria-hidden="true">2027</span>
+      </div>
+      <p class="shift-caption">A NEW UNIVERSE BEGINS</p>
+    </section>
+
+    <section class="screen celebration-screen" id="celebrationScreen">
+      <div class="celebration-orbit"></div>
+      <p class="eyebrow">THE WAIT IS OVER</p>
+      <p class="celebration-small">WELCOME TO THE NEXT CHAPTER</p>
+      <h2 class="happy-title">HAPPY NEW YEAR</h2>
+      <div class="celebration-year">2027</div>
+      <p class="celebration-tagline">A whole new universe is yours to explore.</p>
+      <button class="primary-button" id="enterButton" type="button">ENTER 2027 <span>→</span></button>
+    </section>
+
+    <section class="screen personal-screen" id="personalScreen">
+      <div class="personal-card">
+        <div class="card-sparkle">✧</div>
+        <p class="eyebrow">YOUR 2027 UNIVERSE</p>
+        <h2>First, let's make it <span>personal.</span></h2>
+        <p class="personal-copy">What should we call you?</p>
+        <form id="nameForm">
+          <label class="sr-only" for="visitorName">Your name</label>
+          <input id="visitorName" name="name" type="text" maxlength="32" placeholder="Enter your name..." autocomplete="given-name" required>
+          <button class="primary-button" type="submit">LET'S GO <span>→</span></button>
+        </form>
+        <p class="small-note">Your next chapter starts here.</p>
+      </div>
+    </section>
+
+    <!-- Scrollable two-page experience (unlocked only after the countdown ends) -->
+    <div class="journey" id="journey">
+      <section class="journey-page wish-page" id="wishPage">
+        <div class="wish-card glass-card">
+          <div class="card-sparkle">✧</div>
+          <p class="eyebrow">A NEW UNIVERSE. A NEW BEGINNING.</p>
+          <h2 class="happy-title">HAPPY NEW YEAR</h2>
+          <div class="celebration-year wish-year">2027</div>
+          <p class="shared-note" id="wishSharedNote" hidden>A 2027 wish made for <span id="wishSharedName"></span> ✦</p>
+          <h3 class="wish-title">A 2027 wish for <span id="wishName">Friend</span>.</h3>
+          <div class="greeting-body" id="wishText" aria-live="polite">
+            <p class="loading-line">The universe is writing your 2027 wish…</p>
+          </div>
+          <p class="greeting-signature">Made for your new beginning</p>
+          <div class="card-actions">
+            <button class="primary-button" id="toBoxesButton" type="button">EXPLORE YOUR SURPRISE BOXES <span>↓</span></button>
+            <div class="action-row">
+              <button class="ghost-button" id="shareWishButton" type="button" disabled>Share this wish</button>
+              <button class="ghost-button" id="downloadWishButton" type="button" disabled>Download PNG</button>
+            </div>
+            <button class="text-button" id="makeOwnWishButton" type="button" hidden>Make your own 2027 wish →</button>
+          </div>
+        </div>
+        <p class="scroll-cue"><span class="hint-dot"></span> Scroll down for your surprise boxes</p>
+      </section>
+
+      <section class="journey-page boxes-page" id="boxesPage">
+        <div class="boxes-header">
+          <p class="eyebrow">PAGE 2 · YOUR 2027 UNIVERSE</p>
+          <h2 class="section-title">Choose a mystery box, <span id="boxesName">Friend</span>.</h2>
+          <p class="section-copy">Each png gift holds a different kind of surprise. Open one — or open them all. You can also download any gift image.</p>
+        </div>
+        <div class="boxes-grid" id="boxesGrid">
+          <div class="gift-item box-fortune">
+            <button class="gift-download" type="button" data-download-box="fortune" title="Download Fortune gift PNG" aria-label="Download Fortune gift PNG">↓</button>
+            <button class="mystery-box" type="button" data-box="fortune">
+              <img class="gift-img" src="assets/images/gift-fortune.png" alt="Fortune gift box" width="146" height="146">
+              <span class="box-name">Fortune</span>
+              <span class="box-promise">A glimpse of your 2027.</span>
+            </button>
+          </div>
+          <div class="gift-item box-motivation">
+            <button class="gift-download" type="button" data-download-box="motivation" title="Download Motivation gift PNG" aria-label="Download Motivation gift PNG">↓</button>
+            <button class="mystery-box" type="button" data-box="motivation">
+              <img class="gift-img" src="assets/images/gift-motivation.png" alt="Motivation gift box" width="146" height="146">
+              <span class="box-name">Motivation</span>
+              <span class="box-promise">The push your year needs.</span>
+            </button>
+          </div>
+          <div class="gift-item box-surprise">
+            <button class="gift-download" type="button" data-download-box="surprise" title="Download Surprise gift PNG" aria-label="Download Surprise gift PNG">↓</button>
+            <button class="mystery-box" type="button" data-box="surprise">
+              <img class="gift-img" src="assets/images/gift-surprise.png" alt="Surprise gift box" width="146" height="146">
+              <span class="box-name">Surprise</span>
+              <span class="box-promise">You won’t see this coming.</span>
+            </button>
+          </div>
+          <div class="gift-item box-challenge">
+            <button class="gift-download" type="button" data-download-box="challenge" title="Download Challenge gift PNG" aria-label="Download Challenge gift PNG">↓</button>
+            <button class="mystery-box" type="button" data-box="challenge">
+              <img class="gift-img" src="assets/images/gift-challenge.png" alt="Challenge gift box" width="146" height="146">
+              <span class="box-name">Challenge</span>
+              <span class="box-promise">A small mission for 2027.</span>
+            </button>
+          </div>
+          <div class="gift-item box-wishes">
+            <button class="gift-download" type="button" data-download-box="wishes" title="Download Special Wishes gift PNG" aria-label="Download Special Wishes gift PNG">↓</button>
+            <button class="mystery-box" type="button" data-box="wishes">
+              <img class="gift-img" src="assets/images/gift-wishes.png" alt="Special Wishes gift box" width="146" height="146">
+              <span class="box-name">Special Wishes</span>
+              <span class="box-promise">A wish made just for you.</span>
+            </button>
+          </div>
+        </div>
+        <p class="boxes-hint"><span class="hint-dot"></span> Tap a gift to reveal what’s inside.</p>
+        <button class="text-button scroll-up" id="toWishButton" type="button">↑ Back to your 2027 wish</button>
+      </section>
+    </div>
+
+    <section class="screen surprise-screen" id="surpriseScreen">
+      <div class="surprise-card glass-card" id="surpriseCard">
+        <button class="close-button" id="closeSurpriseButton" type="button" aria-label="Close surprise and choose another box" title="Close">×</button>
+        <p class="shared-note" id="surpriseSharedNote" hidden>A surprise shared with you ✦</p>
+        <p class="eyebrow">YOUR 2027 UNIVERSE</p>
+        <div class="surprise-badge" id="surpriseBadge">
+          <span class="badge-glyph" id="badgeGlyph">✧</span>
+          <span id="badgeName">FORTUNE</span>
+        </div>
+        <h2 class="surprise-title" id="surpriseTitle">A fortune for you, <span>Friend</span>.</h2>
+        <div class="surprise-reveal" id="surpriseReveal" aria-live="polite">
+          <p class="loading-line">The universe is revealing your surprise…</p>
+        </div>
+        <p class="surprise-context" id="surpriseContext">Carry this into your new beginning.</p>
+        <div class="card-actions">
+          <button class="primary-button" id="shareSurpriseButton" type="button" disabled>Share this surprise</button>
+          <div class="action-row">
+            <button class="ghost-button" id="downloadSurpriseButton" type="button" disabled>Download PNG</button>
+            <button class="ghost-button" id="saveGiftImageButton" type="button">Gift PNG ↓</button>
+          </div>
+          <div class="action-row">
+            <button class="ghost-button" id="anotherBoxButton" type="button">Open another box</button>
+          </div>
+          <button class="text-button" id="anotherSameButton" type="button">Get another Fortune surprise</button>
+        </div>
+        <button class="text-button make-own-link" id="makeOwnSurpriseButton" type="button" hidden>Make your own 2027 surprise →</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="shareModal" hidden>
+    <div class="share-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button class="modal-close" id="closeShareButton" type="button" aria-label="Close share dialog">×</button>
+      <p class="eyebrow">SHARE THE MAGIC</p>
+      <h2 class="share-title" id="shareTitle">Send this to someone special</h2>
+      <p class="share-preview" id="sharePreview"></p>
+      <div class="share-actions">
+        <button class="primary-button" id="copyLinkButton" type="button">Copy link <span>↗</span></button>
+        <div class="share-socials">
+          <button class="icon-button" id="whatsappButton" type="button">WhatsApp</button>
+          <button class="icon-button" id="xButton" type="button">X</button>
+          <button class="icon-button" id="nativeShareButton" type="button" hidden>Share…</button>
+        </div>
+        <input class="share-url" id="shareUrlField" type="text" readonly hidden aria-label="Shareable link">
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
