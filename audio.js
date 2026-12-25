@@ -1,6 +1,6 @@
 // HELLO 2027 — Web Audio music & sound effects (countdown + energetic post-countdown)
 (function () {
-  const DIR = "assets/audio/";
+  const DIR = "./";
   const STORAGE_KEY = "hello2027.sound";
   const MUSIC = {
     countdown: "cosmic-countdown",
